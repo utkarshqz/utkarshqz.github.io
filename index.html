@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Utkarsh Sonawane — Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f5f0;
+      --gray-100: #ebebeb;
+      --gray-300: #c0c0c0;
+      --gray-500: #808080;
+      --gray-700: #3a3a3a;
+      --serif: 'DM Serif Display', Georgia, serif;
+      --mono: 'DM Mono', monospace;
+      --sans: 'DM Sans', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--white); color: var(--black); font-family: var(--sans); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.25rem 3rem;
+      background: rgba(245,245,240,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .nav-logo { font-family: var(--mono); font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--black); text-decoration: none; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: var(--gray-500); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--black); }
+
+    #hero {
+      min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; padding: 8rem 3rem 4rem; gap: 4rem;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .hero-left { animation: fadeUp 0.8s ease both; }
+    .hero-tag {
+      font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--gray-500); margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .hero-tag::before { content: ''; display: block; width: 2rem; height: 1px; background: var(--gray-300); }
+    h1 { font-family: var(--serif); font-size: clamp(3rem, 6vw, 5.5rem); line-height: 1.05; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+    h1 em { font-style: italic; color: var(--gray-500); }
+    .hero-desc { font-size: 1rem; color: var(--gray-700); max-width: 460px; line-height: 1.75; margin-bottom: 2.5rem; font-weight: 300; }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.85rem 1.75rem; border: 1px solid var(--black); text-decoration: none; transition: all 0.2s; display: inline-block; }
+    .btn-primary { background: var(--black); color: var(--white); }
+    .btn-primary:hover { background: var(--gray-700); }
+    .btn-ghost { background: transparent; color: var(--black); }
+    .btn-ghost:hover { background: var(--black); color: var(--white); }
+    .hero-right { display: flex; justify-content: center; align-items: center; animation: fadeUp 0.8s 0.2s ease both; }
+    .photo-frame { position: relative; width: 340px; height: 400px; }
+    .photo-frame::before { content: ''; position: absolute; top: 16px; left: 16px; right: -16px; bottom: -16px; border: 1px solid var(--gray-300); z-index: 0; }
+    .photo-frame img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: none; display: block; }
+
+    section { padding: 6rem 3rem; border-bottom: 1px solid var(--gray-100); }
+    .section-label { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray-500); margin-bottom: 3rem; display: flex; align-items: center; gap: 1rem; }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--gray-100); }
+    h2 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 0.5rem; }
+
+    #achievements-banner { background: var(--black); color: var(--white); padding: 1.25rem 3rem; overflow: hidden; border-bottom: none; }
+    .ticker { display: flex; gap: 4rem; animation: ticker 35s linear infinite; white-space: nowrap; }
+    .ticker span { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray-300); flex-shrink: 0; }
+    .ticker span strong { color: var(--white); }
+    @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    #about .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .about-text { font-size: 1.05rem; line-height: 1.85; color: var(--gray-700); font-weight: 300; }
+    .about-text p + p { margin-top: 1.25rem; }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--gray-100); border: 1px solid var(--gray-100); }
+    .stat-box { background: var(--white); padding: 2rem 1.5rem; }
+    .stat-number { font-family: var(--serif); font-size: 2.8rem; font-weight: 400; line-height: 1; margin-bottom: 0.4rem; }
+    .stat-label { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-500); }
+
+    #projects .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--gray-100); border: 1px solid var(--gray-100); margin-top: 3rem; }
+    .project-card { background: var(--white); padding: 2.5rem; transition: background 0.25s; }
+    .project-card:hover { background: var(--black); color: var(--white); }
+    .project-card:hover .project-desc,
+    .project-card:hover .project-tech span { color: var(--gray-300); border-color: var(--gray-700); }
+    .project-card:hover .project-links a { color: var(--gray-300); }
+    .project-card:hover .project-links a:hover { color: var(--white); }
+    .project-card:hover .project-highlights li { color: var(--gray-300); border-color: var(--gray-700); }
+    .project-card:hover .project-badge { background: var(--gray-700); color: var(--gray-300); }
+    .project-card:hover .project-badge.featured { background: var(--white); color: var(--black); }
+    .project-badge { display: inline-block; font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.25rem 0.6rem; background: var(--gray-100); color: var(--gray-500); margin-bottom: 1.25rem; transition: all 0.25s; }
+    .project-badge.featured { background: var(--black); color: var(--white); }
+    .project-title { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; letter-spacing: -0.01em; margin-bottom: 0.75rem; line-height: 1.2; }
+    .project-desc { font-size: 0.88rem; color: var(--gray-700); line-height: 1.7; margin-bottom: 1.5rem; font-weight: 300; transition: color 0.25s; }
+    .project-highlights { list-style: none; margin-bottom: 1.5rem; }
+    .project-highlights li { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.05em; color: var(--gray-700); padding: 0.3rem 0; border-top: 1px solid var(--gray-100); display: flex; gap: 0.5rem; transition: color 0.25s, border-color 0.25s; }
+    .project-highlights li::before { content: '→'; opacity: 0.5; }
+    .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
+    .project-tech span { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.08em; padding: 0.2rem 0.5rem; border: 1px solid var(--gray-300); color: var(--gray-500); transition: color 0.25s, border-color 0.25s; }
+    .project-links { display: flex; gap: 1.25rem; }
+    .project-links a { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--black); text-decoration: none; transition: color 0.25s; }
+    .project-links a:hover { text-decoration: underline; }
+
+    #skills .skills-layout { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3rem; margin-top: 3rem; }
+    .skill-group-title { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray-500); margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--gray-100); }
+    .skill-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .skill-list li { font-size: 0.92rem; color: var(--gray-700); font-weight: 300; display: flex; align-items: center; gap: 0.6rem; }
+    .skill-list li::before { content: ''; width: 4px; height: 4px; background: var(--gray-300); border-radius: 50%; flex-shrink: 0; }
+
+    #experience .exp-entry { display: grid; grid-template-columns: 220px 1fr; gap: 3rem; padding: 2.5rem 0; border-top: 1px solid var(--gray-100); }
+    .exp-meta { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; color: var(--gray-500); line-height: 1.8; }
+    .exp-meta strong { color: var(--black); display: block; margin-bottom: 0.25rem; font-weight: 500; }
+    .exp-role { font-family: var(--serif); font-size: 1.4rem; font-weight: 400; margin-bottom: 0.75rem; }
+    .exp-points { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .exp-points li { font-size: 0.9rem; color: var(--gray-700); font-weight: 300; padding-left: 1rem; position: relative; line-height: 1.65; }
+    .exp-points li::before { content: '—'; position: absolute; left: 0; color: var(--gray-300); }
+
+    #awards .awards-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--gray-100); border: 1px solid var(--gray-100); margin-top: 3rem; }
+    .award-item { background: var(--white); padding: 2rem 2.5rem; display: flex; gap: 1.5rem; align-items: flex-start; }
+    .award-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .award-title { font-family: var(--serif); font-size: 1.05rem; font-weight: 400; margin-bottom: 0.3rem; }
+    .award-desc { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; color: var(--gray-500); line-height: 1.6; }
+
+    #education .edu-list { display: flex; flex-direction: column; margin-top: 3rem; }
+    .edu-item { display: grid; grid-template-columns: 220px 1fr; gap: 3rem; padding: 2rem 0; border-top: 1px solid var(--gray-100); align-items: center; }
+    .edu-year { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--gray-500); }
+    .edu-name { font-family: var(--serif); font-size: 1.2rem; font-weight: 400; margin-bottom: 0.2rem; }
+    .edu-detail { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--gray-500); }
+
+    #contact { background: var(--black); color: var(--white); text-align: center; padding: 6rem 3rem 4rem; border-bottom: none; }
+    #contact .section-label { color: var(--gray-500); justify-content: center; }
+    #contact .section-label::after { background: var(--gray-700); max-width: 3rem; }
+    #contact h2 { color: var(--white); margin-bottom: 1rem; }
+    .contact-sub { font-size: 1rem; color: var(--gray-300); font-weight: 300; margin-bottom: 3rem; margin-top: 1rem; }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 4rem; }
+    .contact-links a { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: var(--gray-300); padding: 0.75rem 1.5rem; border: 1px solid var(--gray-700); transition: all 0.2s; }
+    .contact-links a:hover { border-color: var(--white); color: var(--white); }
+    .footer-copy { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.1em; color: var(--gray-700); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: 0.65rem; }
+      #hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 4rem; gap: 3rem; }
+      .hero-right { order: -1; }
+      .photo-frame { width: 200px; height: 240px; }
+      section { padding: 4rem 1.5rem; }
+      #about .about-grid { grid-template-columns: 1fr; }
+      #projects .projects-grid { grid-template-columns: 1fr; }
+      #skills .skills-layout { grid-template-columns: 1fr; gap: 2rem; }
+      #experience .exp-entry { grid-template-columns: 1fr; gap: 0.75rem; }
+      #awards .awards-list { grid-template-columns: 1fr; }
+      #education .edu-item { grid-template-columns: 1fr; gap: 0.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">Utkarsh Sonawane</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-tag">Software Engineering Intern Candidate</p>
+    <h1>Utkarsh<br><em>Sonawane</em></h1>
+    <p class="hero-desc">
+      Building agentic AI systems, distributed architectures, and production-grade ML pipelines.
+      B.Tech Computer Engineering @ NMIMS University — CGPA 8.45.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="mailto:utkarshsonawane25@gmail.com" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="photo-frame">
+      <img src="uvs_photo_resume.jpeg" alt="Utkarsh Sonawane" />
+    </div>
+  </div>
+</section>
+
+<div id="achievements-banner">
+  <div class="ticker">
+    <span>🏆 <strong>Deloitte Hacksplosion 2026</strong> — Round 2 National Shortlist</span>
+    <span>&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+    <span>🥇 <strong>Winner</strong> — Codekraze Hackathon 2025</span>
+    <span>&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+    <span>🥈 <strong>Runner-Up</strong> — Smart India Hackathon Internal 2025</span>
+    <span>&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+    <span>🔢 <strong>Google Big Code 2026</strong> — Top 15,000 · Round 1 Qualifier</span>
+    <span>&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+    <span>🤖 <strong>Agentic AI</strong> · RAG · Multi-Agent Orchestration · Computer Vision</span>
+    <span>&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+    <!-- duplicate for seamless loop -->
+    <span>🏆 <strong>Deloitte Hacksplosion 2026</strong> — Round 2 National Shortlist</span>
+    <span>&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+    <span>🥇 <strong>Winner</strong> — Codekraze Hackathon 2025</span>
+    <span>&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+    <span>🥈 <strong>Runner-Up</strong> — Smart India Hackathon Internal 2025</span>
+    <span>&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+    <span>🔢 <strong>Google Big Code 2026</strong> — Top 15,000 · Round 1 Qualifier</span>
+    <span>&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+    <span>🤖 <strong>Agentic AI</strong> · RAG · Multi-Agent Orchestration · Computer Vision</span>
+    <span>&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+  </div>
+</div>
+
+<section id="about">
+  <p class="section-label reveal">About</p>
+  <div class="about-grid">
+    <div>
+      <h2 class="reveal">Engineering intelligence,<br>one system at a time.</h2>
+      <div class="about-text reveal" style="margin-top:2rem;">
+        <p>I'm a second-year Computer Engineering student at NMIMS University with a deep focus on agentic AI, distributed systems, and production ML. I don't just build models — I build systems that think, route, and resolve.</p>
+        <p>My flagship project <em>tick.it</em> — a 4-stage multi-agent LLM platform — was nationally shortlisted at <strong>Deloitte Hacksplosion 2026</strong> and is live in production. Currently targeting a Software Engineering internship at Salesforce to contribute to the Agentforce platform.</p>
+        <p>Recently qualified for <strong>Round 1 of Google Big Code 2026</strong>, placing in the top 15,000 students nationwide.</p>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-number">8.45</div>
+          <div class="stat-label">CGPA / 10</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">3+</div>
+          <div class="stat-label">Hackathon Podiums</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Ticket Categorization Accuracy</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">Top 15K</div>
+          <div class="stat-label">Google Big Code 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <p class="section-label reveal">Featured Projects</p>
+  <h2 class="reveal">Things I've <em>built</em>.</h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <span class="project-badge featured">Featured · Live in Production</span>
+      <div class="project-title">tick.it — Agentic AI IT Ticketing System</div>
+      <p class="project-desc">A 4-stage multi-agent LLM pipeline that auto-categorizes, prioritizes, and routes enterprise IT tickets — eliminating manual mis-routing. RAG-powered Admin Copilot with sub-0.5s fix retrieval.</p>
+      <ul class="project-highlights">
+        <li>100% categorization accuracy across 15 enterprise ticket prototypes</li>
+        <li>40% ticket deflection before human touch via RAG copilot</li>
+        <li>60% reduction in manual triage via real-time SLA dashboard</li>
+        <li>Non-invasive REST API middleware for ServiceNow, Jira, Zendesk</li>
+        <li>Deloitte Hacksplosion 2026 — Round 2 National Shortlist</li>
+      </ul>
+      <div class="project-tech">
+        <span>Python</span><span>LLM</span><span>RAG</span><span>Multi-Agent</span><span>Streamlit</span><span>REST API</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/utkarshqz/tickit" target="_blank">↗ GitHub</a>
+        <a href="https://hacksplosiontickit.streamlit.app/" target="_blank">↗ Live Demo</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <span class="project-badge">Computer Vision · Cross-Platform</span>
+      <div class="project-title">AI Two-Way Sign Language Translator</div>
+      <p class="project-desc">Real-time ASL recognition system using CNN and MediaPipe. 85% reduction in input dimensionality via vectorized hand landmarks. Ships on Android and desktop via Kivy.</p>
+      <ul class="project-highlights">
+        <li>85% reduction in input dimensionality via landmark vectorization</li>
+        <li>Training time ↓60%, model size ↓50%</li>
+        <li>Cross-platform: Android + Desktop via Kivy</li>
+        <li>Automated tests validating all 26 ASL characters</li>
+      </ul>
+      <div class="project-tech">
+        <span>Python</span><span>TensorFlow</span><span>CNN</span><span>MediaPipe</span><span>Kivy</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/utkarshqz/sign_talk_mvp" target="_blank">↗ GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <span class="project-badge">ML · Agricultural AI</span>
+      <div class="project-title">Crop &amp; Fertilizer Recommendation System</div>
+      <p class="project-desc">Supervised ML classifier recommending optimal crops using soil and climate data — NPK, pH, rainfall, and temperature. Deployed during AICTE internship for live agricultural advisory.</p>
+      <ul class="project-highlights">
+        <li>End-to-end ML pipeline: preprocessing → training → evaluation</li>
+        <li>Modular OOD codebase — production-quality, documented</li>
+        <li>Deployed live during AICTE Green Skills internship</li>
+      </ul>
+      <div class="project-tech">
+        <span>Python</span><span>Scikit-learn</span><span>Pandas</span><span>NumPy</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/utkarshqz/week-1-EDUNET-" target="_blank">↗ GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <span class="project-badge">Open Source</span>
+      <div class="project-title">Open Source Contributions</div>
+      <p class="project-desc">Active contributor on GitHub across agentic AI, computer vision, and ML systems. Maintains production-quality repositories with documented APIs and test coverage.</p>
+      <ul class="project-highlights">
+        <li>Agentic AI &amp; LLM orchestration systems</li>
+        <li>Computer vision pipelines &amp; utilities</li>
+        <li>Reproducible ML research code</li>
+      </ul>
+      <div class="project-tech">
+        <span>Python</span><span>Java</span><span>C++</span><span>GitHub</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/utkarshqz" target="_blank">↗ github.com/utkarshqz</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills">
+  <p class="section-label reveal">Technical Skills</p>
+  <h2 class="reveal">What I work <em>with</em>.</h2>
+  <div class="skills-layout">
+    <div class="reveal">
+      <p class="skill-group-title">Languages</p>
+      <ul class="skill-list">
+        <li>Python</li><li>Java</li><li>C++</li><li>SQL</li><li>JavaScript (basic)</li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <p class="skill-group-title">AI / ML / GenAI</p>
+      <ul class="skill-list">
+        <li>Agentic AI &amp; LLM Systems</li>
+        <li>RAG (Retrieval-Augmented Generation)</li>
+        <li>Multi-Agent Orchestration</li>
+        <li>TensorFlow · Scikit-learn</li>
+        <li>CNN · Computer Vision · NLP</li>
+        <li>Prompt Engineering</li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <p class="skill-group-title">Engineering &amp; Tools</p>
+      <ul class="skill-list">
+        <li>Data Structures &amp; Algorithms</li>
+        <li>OOD · REST APIs · Distributed Systems</li>
+        <li>Agile / Scrum · SDLC</li>
+        <li>Git · GitHub · Postman</li>
+        <li>MySQL · MongoDB</li>
+        <li>Streamlit · MediaPipe · OpenCV</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <p class="section-label reveal">Experience</p>
+  <h2 class="reveal">Where I've <em>worked</em>.</h2>
+  <div class="exp-entry reveal">
+    <div class="exp-meta">
+      <strong>AICTE Green Skill Development Program</strong>
+      Jan 2025 – Feb 2025<br>Remote, India
+    </div>
+    <div class="exp-body">
+      <div class="exp-role">Machine Learning Intern</div>
+      <ul class="exp-points">
+        <li>Built a supervised ML crop advisory system in Python/Scikit-learn — full pipeline from preprocessing and feature engineering to training and evaluation.</li>
+        <li>Applied OOD principles for a modular, reusable codebase following software development best practices.</li>
+        <li>Wrote unit tests validating model accuracy across diverse input combinations; delivered documented, production-quality code.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="awards">
+  <p class="section-label reveal">Achievements &amp; Certifications</p>
+  <h2 class="reveal">Recognition &amp; <em>milestones</em>.</h2>
+  <div class="awards-list">
+    <div class="award-item reveal">
+      <div class="award-icon">🏆</div>
+      <div>
+        <div class="award-title">Deloitte Hacksplosion 2026</div>
+        <div class="award-desc">Round 2 National Shortlist — Coding + GenAI Track<br>Built tick.it, an agentic AI ITSM platform</div>
+      </div>
+    </div>
+    <div class="award-item reveal">
+      <div class="award-icon">🔢</div>
+      <div>
+        <div class="award-title">Google Big Code 2026</div>
+        <div class="award-desc">Top 15,000 Nationwide — Qualified for Round 1<br>Cleared the Qualifier Round among thousands of students</div>
+      </div>
+    </div>
+    <div class="award-item reveal">
+      <div class="award-icon">🥇</div>
+      <div>
+        <div class="award-title">Winner — Codekraze Hackathon 2025</div>
+        <div class="award-desc">First place finish in competitive coding hackathon</div>
+      </div>
+    </div>
+    <div class="award-item reveal">
+      <div class="award-icon">🥈</div>
+      <div>
+        <div class="award-title">Runner-Up — SIH Internal Selection 2025</div>
+        <div class="award-desc">Smart India Hackathon — Internal Round</div>
+      </div>
+    </div>
+    <div class="award-item reveal">
+      <div class="award-icon">📜</div>
+      <div>
+        <div class="award-title">Principles of Generative AI</div>
+        <div class="award-desc">Infosys Springboard Certification</div>
+      </div>
+    </div>
+    <div class="award-item reveal">
+      <div class="award-icon">📜</div>
+      <div>
+        <div class="award-title">Artificial Intelligence Primer</div>
+        <div class="award-desc">Infosys Springboard Certification</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <p class="section-label reveal">Education</p>
+  <h2 class="reveal">Where I <em>learned</em>.</h2>
+  <div class="edu-list">
+    <div class="edu-item reveal">
+      <div class="edu-year">2023 – 2027</div>
+      <div>
+        <div class="edu-name">B.Tech, Computer Engineering</div>
+        <div class="edu-detail">MPSTME, NMIMS University · Shirpur, Maharashtra · CGPA: 8.45 / 10</div>
+      </div>
+    </div>
+    <div class="edu-item reveal">
+      <div class="edu-year">2021 – 2023</div>
+      <div>
+        <div class="edu-name">HSC — Class XII</div>
+        <div class="edu-detail">R.C. Patel Jr. College · Shirpur, Maharashtra · 84%</div>
+      </div>
+    </div>
+    <div class="edu-item reveal">
+      <div class="edu-year">2021</div>
+      <div>
+        <div class="edu-name">CBSE — Class X</div>
+        <div class="edu-detail">Jawahar Navodaya Vidyalaya · Dhule, Maharashtra · 92%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <p class="section-label">Get in Touch</p>
+  <h2>Let's build<br><em>something great.</em></h2>
+  <p class="contact-sub">Open to Software Engineering internships. Currently targeting Salesforce Agentforce.</p>
+  <div class="contact-links">
+    <a href="mailto:utkarshsonawane25@gmail.com">✉ Email</a>
+    <a href="https://www.linkedin.com/in/utkarshsonawane25/" target="_blank">LinkedIn</a>
+    <a href="https://github.com/utkarshqz" target="_blank">GitHub</a>
+    <a href="https://leetcode.com/u/utkarshsonawane25/" target="_blank">LeetCode</a>
+    <a href="tel:+918855871024">+91 88558 71024</a>
+  </div>
+  <p class="footer-copy">© 2026 Utkarsh Sonawane · Shirpur, Maharashtra, India</p>
+</section>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
